@@ -6,7 +6,7 @@ researches them, scores them and drafts personalised emails. You approve every m
 This repository is the Revora marketing website: landing page, pricing and an early-access sign-up page.
 The product itself is still in development.
 
-**🔗 Live site:** https://farru11.github.io/health-gear-hub/ *(the address changes if the repository is renamed to `revora`, see below)*
+**🔗 Live site:** https://farru11.github.io/Revora-AI/
 
 ## Plans
 
@@ -47,9 +47,3 @@ For local testing copy `.env.example` to `.env`.
 
 1. **Settings > Pages > Source: GitHub Actions.**
 2. Push to `main`. `.github/workflows/deploy.yml` builds with the right base path and publishes the site.
-
-## Rename the repository to `revora`
-
-**Settings > General > Repository name > `revora` > Rename.** The site then moves to
-`https://farru11.github.io/revora/` automatically on the next deploy (re-run the workflow once).
-The old `health-gear-hub` Pages address stops working after a rename.

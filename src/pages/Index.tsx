@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import {
   ArrowRight, Target, FileSearch, Gauge, Mail, Workflow, LineChart,
-  ShieldCheck, UserCheck, Ban, Link2, Lock, Sparkles,
+  ShieldCheck, UserCheck, Ban, Link2, Lock, Sparkles, Check, X, Building2, Briefcase, Rocket,
 } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
@@ -24,6 +24,28 @@ const features = [
   { icon: Workflow, title: "Follow-up sequences", text: "Plan follow-ups once and let Revora prepare them on schedule, for you to approve." },
   { icon: Target, title: "Simple built-in CRM", text: "Track every prospect from new to won in one pipeline, with notes, reminders and activity history." },
   { icon: LineChart, title: "Honest analytics", text: "Measured results are labelled separately from estimates, so you always know what is real." },
+];
+
+const before = [
+  "Hours spent searching websites and directories",
+  "Copying company details into spreadsheets",
+  "Generic emails that do not mention the prospect",
+  "Follow-ups that get forgotten",
+  "No clear way to tell which prospects deserve your time",
+];
+
+const after = [
+  "Companies that match your ideal customer, found for you",
+  "Short, sourced research summaries in one place",
+  "Drafts that mention real details about each company",
+  "Follow-ups prepared and reminders set",
+  "A fit score with reasons for every lead",
+];
+
+const audiences = [
+  { icon: Building2, title: "Digital marketing agencies", text: "Our starting focus. Keep a steady flow of new client conversations without a dedicated sales team." },
+  { icon: Briefcase, title: "Freelancers and consultants", text: "Spend your time on client work, not on hunting for the next lead and writing every email from scratch." },
+  { icon: Rocket, title: "Founders and small sales teams", text: "Run focused outbound with a small team and a small budget, and keep every prospect organised." },
 ];
 
 const principles = [
@@ -119,6 +141,59 @@ const Index = () => (
         </div>
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {features.map(({ icon: Icon, title, text }) => (
+            <div key={title} className="hover-lift rounded-2xl border border-border bg-card p-6">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <h3 className="mt-5 text-lg">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* Without vs with */}
+    <section className="container py-20 md:py-28">
+      <div className="mx-auto max-w-2xl text-center">
+        <p className="text-sm font-semibold uppercase tracking-wider text-primary">Why Revora</p>
+        <h2 className="mt-3 text-3xl md:text-4xl">Less research and typing. More real conversations.</h2>
+      </div>
+      <div className="mx-auto mt-12 grid max-w-4xl gap-6 md:grid-cols-2">
+        <div className="rounded-2xl border border-border bg-card p-7">
+          <h3 className="text-lg text-muted-foreground">Prospecting today</h3>
+          <ul className="mt-5 space-y-3.5">
+            {before.map((t) => (
+              <li key={t} className="flex items-start gap-3 text-sm text-muted-foreground">
+                <X className="mt-0.5 h-4 w-4 shrink-0 text-destructive/70" aria-hidden="true" />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="rounded-2xl border border-primary/30 bg-card p-7 shadow-glow">
+          <h3 className="text-lg text-primary">With Revora</h3>
+          <ul className="mt-5 space-y-3.5">
+            {after.map((t) => (
+              <li key={t} className="flex items-start gap-3 text-sm">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    {/* Who it's for */}
+    <section className="bg-secondary/50 py-20 md:py-28">
+      <div className="container">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-sm font-semibold uppercase tracking-wider text-primary">Who it's for</p>
+          <h2 className="mt-3 text-3xl md:text-4xl">Built for people who sell, without a big sales team</h2>
+        </div>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {audiences.map(({ icon: Icon, title, text }) => (
             <div key={title} className="hover-lift rounded-2xl border border-border bg-card p-6">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <Icon className="h-5 w-5" aria-hidden="true" />
