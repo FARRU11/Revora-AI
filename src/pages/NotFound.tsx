@@ -1,27 +1,19 @@
-import { Link, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import { SEO } from "@/components/SEO";
+import { Button } from "@/components/ui/button";
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error(
-      "404 Error: User attempted to access non-existent route:",
-      location.pathname
-    );
-  }, [location.pathname]);
-
-  return (
-    <main className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">404</h1>
-        <p className="text-xl text-muted-foreground mb-4">Oops! Page not found</p>
-        <Link to="/" className="text-primary underline-offset-4 hover:underline">
-          Return to Home
-        </Link>
-      </div>
-    </main>
-  );
-};
+const NotFound = () => (
+  <main className="bg-hero">
+    <SEO title="Page not found | Revora" description="This page does not exist." />
+    <div className="container flex min-h-[60vh] flex-col items-center justify-center py-20 text-center">
+      <p className="text-gradient text-7xl font-bold" style={{ fontFamily: "Outfit, sans-serif" }}>404</p>
+      <h1 className="mt-4 text-3xl">We can't find that page</h1>
+      <p className="mt-3 max-w-md text-muted-foreground">The link may be broken or the page may have moved.</p>
+      <Button asChild variant="hero" className="mt-8">
+        <Link to="/">Back to home</Link>
+      </Button>
+    </div>
+  </main>
+);
 
 export default NotFound;

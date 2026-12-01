@@ -2,34 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Professional Healthcare Design System */
+/* Revora design system */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
 
 @layer base {
   :root {
-    --background: 0 0% 99%;
-    --foreground: 215 25% 16%;
+    --background: 250 45% 99%;
+    --foreground: 247 35% 14%;
 
     --card: 0 0% 100%;
-    --card-foreground: 215 25% 16%;
+    --card-foreground: 247 35% 14%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 215 25% 16%;
+    --popover-foreground: 247 35% 14%;
 
     /* Enhanced brand palette */
-    --primary: 200 95% 48%; /* refined medical blue */
-    --primary-variant: 193 88% 44%; /* sophisticated teal-blue */
-    --primary-light: 200 95% 85%; /* light variant */
+    --primary: 255 85% 60%; /* violet */
+    --primary-variant: 232 88% 62%; /* indigo-blue */
+    --primary-light: 255 90% 94%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 215 15% 96%;
-    --secondary-foreground: 215 25% 16%;
+    --secondary: 250 40% 96%;
+    --secondary-foreground: 247 35% 14%;
 
-    --muted: 215 15% 95%;
-    --muted-foreground: 215 12% 52%;
+    --muted: 250 30% 95%;
+    --muted-foreground: 247 12% 40%;
 
-    --accent: 165 72% 42%; /* refined healthcare teal */
-    --accent-light: 165 72% 85%;
+    --accent: 168 70% 38%; /* teal */
+    --accent-light: 168 70% 90%;
     --accent-foreground: 0 0% 100%;
 
     --success: 142 76% 36%;
@@ -41,19 +41,19 @@
     --destructive: 0 84% 58%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 215 15% 92%;
-    --input: 215 15% 94%;
-    --ring: 200 95% 48%;
+    --border: 250 25% 91%;
+    --input: 250 25% 91%;
+    --ring: 255 85% 60%;
 
     --radius: 0.875rem;
 
     /* Professional gradients & effects */
     --gradient-primary: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-variant)) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(165 72% 32%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(172 70% 30%) 100%);
     --gradient-hero: 
       radial-gradient(ellipse 1400px 800px at 20% 0%, hsl(var(--primary)/0.08) 0%, transparent 70%),
       radial-gradient(ellipse 1200px 600px at 80% 100%, hsl(var(--accent)/0.06) 0%, transparent 70%),
-      linear-gradient(180deg, hsl(var(--background)) 0%, hsl(215 15% 97%) 100%);
+      linear-gradient(180deg, hsl(var(--background)) 0%, hsl(250 40% 97%) 100%);
     
     /* Sophisticated shadows */
     --shadow-sm: 0 2px 4px -1px hsl(var(--primary)/0.06), 0 1px 2px -1px hsl(var(--primary)/0.1);
@@ -78,8 +78,8 @@
     --popover: 222.2 84% 6%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 200 90% 60%;
-    --primary-variant: 192 90% 56%;
+    --primary: 255 90% 70%;
+    --primary-variant: 232 90% 68%;
     --primary-foreground: 222 47% 11%;
 
     --secondary: 217.2 32.6% 17.5%;
@@ -185,3 +185,36 @@
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-10px); }
 }
+
+@layer utilities {
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(hsl(var(--primary) / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--primary) / 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+  .animate-fade-up { animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .delay-100 { animation-delay: 0.1s; }
+  .delay-200 { animation-delay: 0.2s; }
+  .delay-300 { animation-delay: 0.3s; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up, .floating-animation { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }

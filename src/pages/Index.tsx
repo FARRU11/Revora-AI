@@ -1,150 +1,201 @@
-import heroImage from "@/assets/hero-healthcare.jpg";
-import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import {
+  ArrowRight, Target, FileSearch, Gauge, Mail, Workflow, LineChart,
+  ShieldCheck, UserCheck, Ban, Link2, Lock, Sparkles,
+} from "lucide-react";
 import { SEO } from "@/components/SEO";
-import { products } from "@/data/products";
-import { useNavigate } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { ProductPreview } from "@/components/revora/ProductPreview";
+import { PricingPlans } from "@/components/revora/PricingPlans";
+import { faqs, plans } from "@/data/plans";
 
-const Index = () => {
-  const navigate = useNavigate();
-  const featured = products.slice(0, 3);
-  return (
-    <main>
-      <SEO
-        title="Healthcare Equipment Store | VitalCare Medical"
-        description="Shop premium healthcare equipment: stethoscopes, monitors, thermometers, nebulizers and more."
-        canonical="/"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          name: "VitalCare Medical",
-          url: "/",
-        }}
-      />
-      <section className="relative overflow-hidden bg-hero min-h-[90vh] flex items-center">
-        <div className="container grid md:grid-cols-2 gap-12 py-24">
-          <div className="flex flex-col justify-center space-y-6">
-            <div className="space-y-4">
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
-                Premium Healthcare Equipment
-              </h1>
-              <p className="text-xl md:text-2xl text-muted-foreground font-light leading-relaxed">
-                Trusted medical devices for home and clinic: diagnostics, monitoring, respiratory and mobility solutions.
-              </p>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <Button variant="hero" size="lg" className="hover-lift" onClick={() => navigate("/catalog")}>
-                Shop Now
-              </Button>
-              <Button variant="glass" size="lg" className="hover-lift" onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })}>
-                Learn More
-              </Button>
-            </div>
-          </div>
-          <div className="relative">
-            <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-accent/20 rounded-2xl blur-2xl"></div>
-            <img 
-              src={heroImage} 
-              alt="Healthcare equipment assortment hero image" 
-              className="relative rounded-2xl shadow-xl hover-lift floating-animation" 
-            />
-          </div>
+const steps = [
+  { n: "1", title: "Describe your ideal customer", text: "Tell Revora who you want to reach: industry, location, company size and the problem you solve." },
+  { n: "2", title: "Revora finds and researches", text: "It searches authorised data sources and writes a short, sourced summary of what each company does." },
+  { n: "3", title: "Review scored prospects", text: "Every lead gets a fit score with the reasons behind it, so you can decide quickly who deserves your time." },
+  { n: "4", title: "Approve and send", text: "Edit the personalised draft, approve it, and send from your own email. Revora tracks replies and follow-ups." },
+];
+
+const features = [
+  { icon: FileSearch, title: "Company research with sources", text: "Plain-English summaries of what a company does, who it serves and why it may need you, with the source shown." },
+  { icon: Gauge, title: "Explainable lead scoring", text: "See exactly why a prospect scored 87 and not 62: industry, size, location, evidence of need and data quality." },
+  { icon: Mail, title: "Personalised drafts", text: "Emails that reference real facts about the prospect. Revora never invents details to sound clever." },
+  { icon: Workflow, title: "Follow-up sequences", text: "Plan follow-ups once and let Revora prepare them on schedule, for you to approve." },
+  { icon: Target, title: "Simple built-in CRM", text: "Track every prospect from new to won in one pipeline, with notes, reminders and activity history." },
+  { icon: LineChart, title: "Honest analytics", text: "Measured results are labelled separately from estimates, so you always know what is real." },
+];
+
+const principles = [
+  { icon: UserCheck, title: "You approve every send", text: "Nothing is emailed without your say-so." },
+  { icon: Link2, title: "Sources and confidence shown", text: "Important facts show where they came from and how sure we are." },
+  { icon: Ban, title: "No scraping or guessing", text: "No LinkedIn scraping. Guessed emails are never shown as verified." },
+  { icon: ShieldCheck, title: "Opt-outs respected", text: "Unsubscribes and suppression lists are built in from day one." },
+  { icon: Lock, title: "Your workspace is yours", text: "Each customer's data is designed to be kept separate from every other customer's." },
+  { icon: Sparkles, title: "No big promises", text: "We do not claim guaranteed leads or meetings. We save you research time." },
+];
+
+const Index = () => (
+  <main>
+    <SEO
+      title="Revora | AI prospecting and personalised outreach for B2B teams"
+      description="Revora finds companies that fit your ideal customer, researches them, scores them and drafts personalised emails. You approve every message. Plans from $15 a month."
+      jsonLd={{
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        name: "Revora",
+        applicationCategory: "BusinessApplication",
+        description: "AI-assisted B2B prospecting and outreach platform.",
+        offers: plans.map((p) => ({ "@type": "Offer", name: p.name, price: p.price, priceCurrency: "USD" })),
+      }}
+    />
+
+    {/* Hero */}
+    <section className="relative overflow-hidden bg-hero">
+      <div className="bg-grid absolute inset-0" aria-hidden="true" />
+      <div className="container relative pb-16 pt-16 text-center md:pb-24 md:pt-24">
+        <span className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-sm font-medium text-primary">
+          <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" /> Early access is open
+        </span>
+
+        <h1 className="animate-fade-up delay-100 mx-auto mt-6 max-w-4xl text-4xl sm:text-5xl lg:text-6xl">
+          Find better prospects.
+          <br />
+          <span className="text-gradient">Write outreach that sounds human.</span>
+        </h1>
+
+        <p className="animate-fade-up delay-200 mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          Revora finds companies that fit your ideal customer, researches each one, and drafts personalised emails.
+          You review and approve every message.
+        </p>
+
+        <div className="animate-fade-up delay-300 mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <Button asChild variant="hero" className="h-12 px-8 text-base">
+            <Link to="/early-access">
+              Join early access <ArrowRight className="ml-1 h-4 w-4" />
+            </Link>
+          </Button>
+          <Button asChild variant="outline" className="h-12 px-8 text-base">
+            <Link to="/pricing">See pricing</Link>
+          </Button>
         </div>
-      </section>
+        <p className="mt-4 text-sm text-muted-foreground">Plans from $15 a month. 14-day free trial when we open.</p>
 
-      <section className="container py-24">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Featured Products</h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Discover our most popular medical equipment, carefully selected for quality and reliability.
+        <div className="mt-14 md:mt-20">
+          <ProductPreview />
+        </div>
+      </div>
+    </section>
+
+    {/* How it works */}
+    <section id="how-it-works" className="container py-20 md:py-28">
+      <div className="mx-auto max-w-2xl text-center">
+        <p className="text-sm font-semibold uppercase tracking-wider text-primary">How it works</p>
+        <h2 className="mt-3 text-3xl md:text-4xl">From “who should I contact?” to a ready-to-send email</h2>
+        <p className="mt-4 text-muted-foreground">Four simple steps, with you in control the whole way.</p>
+      </div>
+      <ol className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {steps.map((s) => (
+          <li key={s.n} className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-gradient text-base font-bold text-white shadow-md">
+              {s.n}
+            </span>
+            <h3 className="mt-5 text-lg">{s.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    {/* Features */}
+    <section id="features" className="bg-secondary/50 py-20 md:py-28">
+      <div className="container">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-sm font-semibold uppercase tracking-wider text-primary">Features</p>
+          <h2 className="mt-3 text-3xl md:text-4xl">Everything you need to prospect, in one place</h2>
+          <p className="mt-4 text-muted-foreground">
+            Built first for small digital marketing agencies, with a flexible foundation for other industries.
           </p>
         </div>
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((p, index) => (
-            <div 
-              key={p.id} 
-              className="group elegant-shadow rounded-2xl border border-border/50 bg-card p-6 hover-lift transition-all duration-500"
-              style={{ animationDelay: `${index * 150}ms` }}
-            >
-              <div className="relative overflow-hidden rounded-xl mb-6">
-                <img 
-                  src={p.image} 
-                  alt={`${p.name} product image`} 
-                  className="aspect-square object-cover w-full group-hover:scale-105 transition-transform duration-500" 
-                  loading="lazy" 
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              </div>
-              <div className="space-y-4">
-                <div>
-                  <h3 className="font-semibold text-lg text-foreground">{p.name}</h3>
-                  <div className="text-2xl font-bold text-primary mt-1">${p.price.toFixed(2)}</div>
-                </div>
-                <Button 
-                  variant="accent" 
-                  className="w-full" 
-                  onClick={() => navigate(`/product/${p.slug}`)}
-                >
-                  View Details
-                </Button>
-              </div>
+        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map(({ icon: Icon, title, text }) => (
+            <div key={title} className="hover-lift rounded-2xl border border-border bg-card p-6">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <h3 className="mt-5 text-lg">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
             </div>
           ))}
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="about" className="bg-secondary/30 py-24">
-        <div className="container">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Why Choose VitalCare?</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              We're committed to providing the highest quality medical equipment with exceptional service.
-            </p>
-          </div>
-          <div className="grid gap-8 md:grid-cols-3">
-            <div className="text-center group">
-              <div className="glass-card p-8 rounded-2xl hover-lift">
-                <div className="w-16 h-16 bg-primary-gradient rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </div>
-                <h3 className="text-xl font-semibold mb-3">Quality You Can Trust</h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  Clinically validated devices sourced from reputable manufacturers with rigorous quality control.
-                </p>
-              </div>
-            </div>
-            <div className="text-center group">
-              <div className="glass-card p-8 rounded-2xl hover-lift">
-                <div className="w-16 h-16 bg-accent-gradient rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                  </svg>
-                </div>
-                <h3 className="text-xl font-semibold mb-3">Fast Shipping</h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  Dispatch within 24 hours with tracked delivery on all orders. Express options available.
-                </p>
-              </div>
-            </div>
-            <div className="text-center group">
-              <div className="glass-card p-8 rounded-2xl hover-lift">
-                <div className="w-16 h-16 bg-primary-gradient rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192L5.636 18.364M12 2.25a9.75 9.75 0 100 19.5 9.75 9.75 0 000-19.5z" />
-                  </svg>
-                </div>
-                <h3 className="text-xl font-semibold mb-3">Expert Support</h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  Our specialized team is ready to assist with product selection, usage, and ongoing support.
-                </p>
-              </div>
+    {/* Principles */}
+    <section className="container py-20 md:py-28">
+      <div className="mx-auto max-w-2xl text-center">
+        <p className="text-sm font-semibold uppercase tracking-wider text-primary">Built to be trusted</p>
+        <h2 className="mt-3 text-3xl md:text-4xl">AI that helps, with you in charge</h2>
+        <p className="mt-4 text-muted-foreground">The principles we are building Revora around.</p>
+      </div>
+      <div className="mt-14 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        {principles.map(({ icon: Icon, title, text }) => (
+          <div key={title} className="flex gap-4">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
+              <Icon className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h3 className="text-base" style={{ fontFamily: "Inter, sans-serif" }}>{title}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
             </div>
           </div>
+        ))}
+      </div>
+    </section>
+
+    {/* Pricing */}
+    <section id="pricing" className="bg-secondary/50 py-20 md:py-28">
+      <div className="container">
+        <div className="mx-auto mb-14 max-w-2xl text-center">
+          <p className="text-sm font-semibold uppercase tracking-wider text-primary">Pricing</p>
+          <h2 className="mt-3 text-3xl md:text-4xl">Simple plans that grow with you</h2>
+          <p className="mt-4 text-muted-foreground">Start small and upgrade when you need more. No contracts.</p>
         </div>
-      </section>
-    </main>
-  );
-};
+        <PricingPlans />
+      </div>
+    </section>
+
+    {/* FAQ */}
+    <section id="faq" className="container max-w-3xl py-20 md:py-28">
+      <div className="text-center">
+        <p className="text-sm font-semibold uppercase tracking-wider text-primary">FAQ</p>
+        <h2 className="mt-3 text-3xl md:text-4xl">Questions, answered honestly</h2>
+      </div>
+      <Accordion type="single" collapsible className="mt-10">
+        {faqs.map((f, i) => (
+          <AccordionItem key={f.q} value={`q${i}`}>
+            <AccordionTrigger className="text-left text-base font-medium">{f.q}</AccordionTrigger>
+            <AccordionContent className="leading-relaxed text-muted-foreground">{f.a}</AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </section>
+
+    {/* Final CTA */}
+    <section className="container pb-20 md:pb-28">
+      <div className="relative overflow-hidden rounded-3xl bg-primary-gradient px-6 py-16 text-center text-white shadow-xl md:px-16">
+        <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/10 blur-2xl" aria-hidden="true" />
+        <div className="absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-white/10 blur-2xl" aria-hidden="true" />
+        <h2 className="relative text-3xl text-white md:text-4xl">Be among the first to try Revora</h2>
+        <p className="relative mx-auto mt-4 max-w-xl text-white/85">
+          Join the early-access list. We will email you when your spot is ready, and your 14-day free trial starts then.
+        </p>
+        <Button asChild size="default" className="relative mt-8 h-12 bg-white px-8 text-base font-semibold text-primary hover:bg-white/90 hover:scale-105">
+          <Link to="/early-access">Join early access</Link>
+        </Button>
+      </div>
+    </section>
+  </main>
+);
 
 export default Index;
