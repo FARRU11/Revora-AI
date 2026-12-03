@@ -19,8 +19,8 @@ const Header = () => {
   const { pathname } = useLocation();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-lg">
-      <div className="container flex h-16 items-center justify-between">
+    <header className="sticky top-3 z-40 px-4">
+      <div className="container flex h-14 items-center justify-between rounded-full border border-border/60 bg-card/70 px-5 shadow-md backdrop-blur-xl">
         <Logo />
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
@@ -39,7 +39,7 @@ const Header = () => {
 
         <div className="hidden items-center gap-2 md:flex">
           <ThemeToggle />
-          <Button asChild variant="hero" size="sm">
+          <Button asChild size="sm" className="bg-foreground text-background shadow-none hover:bg-foreground/90">
             <Link to="/early-access">Join early access</Link>
           </Button>
         </div>

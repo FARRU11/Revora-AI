@@ -26,7 +26,7 @@ export const PricingPlans = () => {
               aria-pressed={annual === o.value}
               onClick={() => setAnnual(o.value)}
               className={`rounded-full px-5 py-2 text-sm font-semibold transition-colors ${
-                annual === o.value ? "bg-primary-gradient text-white shadow-md" : "text-muted-foreground hover:text-foreground"
+                annual === o.value ? "bg-primary-gradient text-primary-foreground shadow-md" : "text-muted-foreground hover:text-foreground"
               }`}
             >
               {o.label}
@@ -49,7 +49,7 @@ export const PricingPlans = () => {
               }`}
             >
               {p.popular && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary-gradient px-3 py-1 text-xs font-semibold text-white shadow-md">
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary-gradient px-3 py-1 text-xs font-semibold text-primary-foreground shadow-md">
                   Most popular
                 </span>
               )}

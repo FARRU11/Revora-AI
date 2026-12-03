@@ -27,17 +27,37 @@ const ScrollManager = () => {
     }
     window.scrollTo(0, 0);
   }, [pathname, hash]);
+
+  // Gentle reveal-on-scroll for page sections (content stays visible if JS or motion is off).
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      }),
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" },
+    );
+    const t = window.setTimeout(() => {
+      document.querySelectorAll("main section > .container > *, main section > div.container > *").forEach((el) => {
+        if (el.closest("[data-no-reveal]")) return;
+        el.classList.add("reveal");
+        io.observe(el);
+      });
+    }, 50);
+    return () => { window.clearTimeout(t); io.disconnect(); };
+  }, [pathname]);
   return null;
 };
 
 const App = () => (
-  <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+  <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
       <Sonner />
       <BrowserRouter basename={import.meta.env.BASE_URL}>
         <ScrollManager />
+        <div className="grain" aria-hidden="true" />
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-background focus:px-4 focus:py-2">
           Skip to content
         </a>

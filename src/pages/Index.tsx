@@ -110,16 +110,17 @@ const Index = () => (
 
     {/* Hero */}
     <section className="relative overflow-hidden bg-hero">
-      <div className="bg-grid absolute inset-0" aria-hidden="true" />
+      <div className="blob -left-24 top-0 h-[26rem] w-[26rem] bg-[#FFE4E1] dark:bg-[#FFB7B2]/20" aria-hidden="true" />
+      <div className="blob -right-24 top-40 h-[28rem] w-[28rem] bg-[#E6E6FA] dark:bg-[#E6E6FA]/10" style={{ animationDelay: "-3s" }} aria-hidden="true" />
       <div className="container relative pb-16 pt-16 text-center md:pb-24 md:pt-24">
         <span className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-sm font-medium text-primary">
           <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" /> Early access is open
         </span>
 
-        <h1 className="animate-fade-up delay-100 mx-auto mt-6 max-w-4xl text-4xl sm:text-5xl lg:text-6xl">
+        <h1 className="animate-fade-up delay-100 mx-auto mt-6 max-w-4xl text-4xl sm:text-6xl lg:text-7xl">
           Find better prospects.
           <br />
-          <span className="text-gradient">Write outreach that sounds human.</span>
+          Write outreach that sounds <span className="font-hand text-[1.25em] text-primary">human.</span>
         </h1>
 
         <p className="animate-fade-up delay-200 mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
@@ -149,14 +150,14 @@ const Index = () => (
     <section id="how-it-works" className="py-20 md:py-28">
       <div className="container">
       <div className="mx-auto max-w-2xl text-center">
-        <p className="text-sm font-semibold uppercase tracking-wider text-primary">How it works</p>
+        <p className="text-base font-medium text-primary">How it works</p>
         <h2 className="mt-3 text-3xl md:text-4xl">From “who should I contact?” to a ready-to-send email</h2>
         <p className="mt-4 text-muted-foreground">Four simple steps, with you in control the whole way.</p>
       </div>
       <ol className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {steps.map((s) => (
           <li key={s.n} className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-gradient text-base font-bold text-white shadow-md">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-gradient text-base font-bold text-primary-foreground shadow-md">
               {s.n}
             </span>
             <h3 className="mt-5 text-lg">{s.title}</h3>
@@ -171,7 +172,7 @@ const Index = () => (
     <section id="demo" className="bg-secondary/50 py-20 md:py-28">
       <div className="container">
         <div className="mx-auto mb-10 max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-primary">Try it</p>
+          <p className="text-base font-medium text-primary">Try it</p>
           <h2 className="mt-3 text-3xl md:text-4xl">See Revora work in under a minute</h2>
           <p className="mt-4 text-muted-foreground">Pick an example and click through, or press play.</p>
         </div>
@@ -184,7 +185,7 @@ const Index = () => (
       <div className="container">
       <div className="container">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-primary">Features</p>
+          <p className="text-base font-medium text-primary">Features</p>
           <h2 className="mt-3 text-3xl md:text-4xl">Everything you need to prospect, in one place</h2>
           <p className="mt-4 text-muted-foreground">
             Built first for small digital marketing agencies, with a flexible foundation for other industries.
@@ -209,7 +210,7 @@ const Index = () => (
     <section className="bg-secondary/50 py-20 md:py-28">
       <div className="container">
       <div className="mx-auto max-w-2xl text-center">
-        <p className="text-sm font-semibold uppercase tracking-wider text-primary">Why Revora</p>
+        <p className="text-base font-medium text-primary">Why Revora</p>
         <h2 className="mt-3 text-3xl md:text-4xl">Less research and typing. More real conversations.</h2>
       </div>
       <div className="mx-auto mt-12 grid max-w-4xl gap-6 md:grid-cols-2">
@@ -243,7 +244,7 @@ const Index = () => (
     <section className="py-20 md:py-28">
       <div className="container">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-primary">Who it's for</p>
+          <p className="text-base font-medium text-primary">Who it's for</p>
           <h2 className="mt-3 text-3xl md:text-4xl">Built for people who sell, without a big sales team</h2>
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -264,7 +265,7 @@ const Index = () => (
     <section className="bg-secondary/50 py-20 md:py-28">
       <div className="container">
       <div className="mx-auto max-w-2xl text-center">
-        <p className="text-sm font-semibold uppercase tracking-wider text-primary">Built to be trusted</p>
+        <p className="text-base font-medium text-primary">Built to be trusted</p>
         <h2 className="mt-3 text-3xl md:text-4xl">AI that helps, with you in charge</h2>
         <p className="mt-4 text-muted-foreground">The principles we are building Revora around.</p>
       </div>
@@ -288,7 +289,7 @@ const Index = () => (
     <section id="roadmap" className="py-20 md:py-28">
       <div className="container">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-primary">Roadmap</p>
+          <p className="text-base font-medium text-primary">Roadmap</p>
           <h2 className="mt-3 text-3xl md:text-4xl">Where Revora is heading</h2>
           <p className="mt-4 text-muted-foreground">We build in small steps and tell you plainly what is ready and what is not.</p>
         </div>
@@ -318,7 +319,7 @@ const Index = () => (
     <section id="calculator" className="bg-secondary/50 py-20 md:py-28">
       <div className="container">
       <div className="mx-auto mb-12 max-w-2xl text-center">
-        <p className="text-sm font-semibold uppercase tracking-wider text-primary">Time calculator</p>
+        <p className="text-base font-medium text-primary">Time calculator</p>
         <h2 className="mt-3 text-3xl md:text-4xl">What could your time be worth?</h2>
         <p className="mt-4 text-muted-foreground">Enter your own numbers to see a simple estimate and the plan that fits.</p>
       </div>
@@ -330,7 +331,7 @@ const Index = () => (
     <section id="pricing" className="py-20 md:py-28">
       <div className="container">
         <div className="mx-auto mb-14 max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-primary">Pricing</p>
+          <p className="text-base font-medium text-primary">Pricing</p>
           <h2 className="mt-3 text-3xl md:text-4xl">Simple plans that grow with you</h2>
           <p className="mt-4 text-muted-foreground">Start small and upgrade when you need more. No contracts.</p>
         </div>
@@ -342,10 +343,10 @@ const Index = () => (
     <section id="faq" className="bg-secondary/50 py-20 md:py-28">
       <div className="container max-w-3xl">
       <div className="text-center">
-        <p className="text-sm font-semibold uppercase tracking-wider text-primary">FAQ</p>
+        <p className="text-base font-medium text-primary">FAQ</p>
         <h2 className="mt-3 text-3xl md:text-4xl">Questions, answered honestly</h2>
       </div>
-      <Accordion type="single" collapsible className="mt-10">
+      <Accordion type="single" collapsible className="mt-10 space-y-3">
         {faqs.map((f, i) => (
           <AccordionItem key={f.q} value={`q${i}`}>
             <AccordionTrigger className="text-left text-base font-medium">{f.q}</AccordionTrigger>
@@ -358,14 +359,14 @@ const Index = () => (
 
     {/* Final CTA */}
     <section className="container pb-20 md:pb-28">
-      <div className="relative overflow-hidden rounded-3xl bg-primary-gradient px-6 py-16 text-center text-white shadow-xl md:px-16">
+      <div className="relative overflow-hidden rounded-3xl bg-foreground px-6 py-16 text-center text-background shadow-xl md:px-16">
         <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/10 blur-2xl" aria-hidden="true" />
         <div className="absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-white/10 blur-2xl" aria-hidden="true" />
-        <h2 className="relative text-3xl text-white md:text-4xl">Be among the first to try Revora</h2>
-        <p className="relative mx-auto mt-4 max-w-xl text-white/85">
+        <h2 className="relative text-3xl text-background md:text-4xl">Be among the first to try Revora</h2>
+        <p className="relative mx-auto mt-4 max-w-xl text-background/80">
           Join the early-access list. We will email you when your spot is ready, and your 14-day free trial starts then.
         </p>
-        <Button asChild size="default" className="relative mt-8 h-12 bg-white px-8 text-base font-semibold text-primary hover:bg-white/90 hover:scale-105">
+        <Button asChild size="default" className="relative mt-8 h-12 bg-primary px-8 text-base font-semibold text-primary-foreground hover:bg-primary/90 hover:scale-105">
           <Link to="/early-access">Join early access</Link>
         </Button>
       </div>

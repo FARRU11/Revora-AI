@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 export const LogoMark = ({ className = "h-9 w-9" }: { className?: string }) => (
   <span
-    className={`${className} inline-flex items-center justify-center rounded-xl bg-primary-gradient text-white shadow-md`}
+    className={`${className} inline-flex items-center justify-center rounded-full bg-primary-gradient text-primary-foreground shadow-md`}
     aria-hidden="true"
   >
     <svg viewBox="0 0 24 24" className="h-[55%] w-[55%]" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">

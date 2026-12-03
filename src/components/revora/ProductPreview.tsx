@@ -67,7 +67,7 @@ export const ProductPreview = () => (
             Hi Sam, I saw Northwind is hiring a sales lead. Many small agencies find that outreach slows down during
             hiring, so&hellip;
           </div>
-          <div className="mt-3 flex items-center justify-between rounded-lg bg-primary-gradient px-4 py-2.5 text-xs font-semibold text-white">
+          <div className="mt-3 flex items-center justify-between rounded-lg bg-primary-gradient px-4 py-2.5 text-xs font-semibold text-primary-foreground">
             <span>Review and approve</span>
             <span aria-hidden="true">&rarr;</span>
           </div>
