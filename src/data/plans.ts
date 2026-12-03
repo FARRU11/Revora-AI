@@ -4,6 +4,7 @@ export type Plan = {
   price: number;
   tagline: string;
   popular?: boolean;
+  prospects: number; // monthly AI-researched prospect limit
   features: string[];
   extendsPlan?: string;
 };
@@ -14,6 +15,7 @@ export const plans: Plan[] = [
     id: "starter",
     name: "Starter",
     price: 15,
+    prospects: 50,
     tagline: "For freelancers and solo founders trying outbound for the first time.",
     features: [
       "1 user",
@@ -30,6 +32,7 @@ export const plans: Plan[] = [
     id: "growth",
     name: "Growth",
     price: 30,
+    prospects: 250,
     popular: true,
     tagline: "For small agencies that run outreach every week.",
     extendsPlan: "Starter",
@@ -47,6 +50,7 @@ export const plans: Plan[] = [
     id: "scale",
     name: "Scale",
     price: 100,
+    prospects: 1500,
     tagline: "For growing teams that need more volume, control and support.",
     extendsPlan: "Growth",
     features: [

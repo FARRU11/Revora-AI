@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ProductPreview } from "@/components/revora/ProductPreview";
 import { PricingPlans } from "@/components/revora/PricingPlans";
+import { SavingsCalculator } from "@/components/revora/SavingsCalculator";
 import { faqs, plans } from "@/data/plans";
 
 const steps = [
@@ -46,6 +47,40 @@ const audiences = [
   { icon: Building2, title: "Digital marketing agencies", text: "Our starting focus. Keep a steady flow of new client conversations without a dedicated sales team." },
   { icon: Briefcase, title: "Freelancers and consultants", text: "Spend your time on client work, not on hunting for the next lead and writing every email from scratch." },
   { icon: Rocket, title: "Founders and small sales teams", text: "Run focused outbound with a small team and a small budget, and keep every prospect organised." },
+];
+
+const roadmap = [
+  {
+    stage: "Building now",
+    note: "Early-access product",
+    items: [
+      "Find companies from authorised data sources",
+      "Sourced research summaries",
+      "Explainable lead scores",
+      "Personalised drafts you approve",
+      "Simple CRM pipeline",
+    ],
+  },
+  {
+    stage: "Next",
+    note: "Planned after early access",
+    items: [
+      "Gmail and Outlook connection",
+      "Follow-up sequences and reminders",
+      "Reply tracking and campaign analytics",
+      "CRM sync with the tools you already use",
+    ],
+  },
+  {
+    stage: "Later",
+    note: "Exploring",
+    items: [
+      "AI sales assistant for research and next steps",
+      "Team roles and approval workflows",
+      "More industries and languages",
+      "Voice features, only with proper consent and legal checks",
+    ],
+  },
 ];
 
 const principles = [
@@ -226,6 +261,46 @@ const Index = () => (
           </div>
         ))}
       </div>
+    </section>
+
+    {/* Roadmap */}
+    <section id="roadmap" className="bg-secondary/50 py-20 md:py-28">
+      <div className="container">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-sm font-semibold uppercase tracking-wider text-primary">Roadmap</p>
+          <h2 className="mt-3 text-3xl md:text-4xl">Where Revora is heading</h2>
+          <p className="mt-4 text-muted-foreground">We build in small steps and tell you plainly what is ready and what is not.</p>
+        </div>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {roadmap.map((col, i) => (
+            <div key={col.stage} className={`rounded-2xl border bg-card p-6 ${i === 0 ? "border-primary/40 shadow-glow" : "border-border"}`}>
+              <div className="flex items-baseline justify-between">
+                <h3 className="text-lg">{col.stage}</h3>
+                <span className="text-xs text-muted-foreground">{col.note}</span>
+              </div>
+              <ul className="mt-5 space-y-3">
+                {col.items.map((t) => (
+                  <li key={t} className="flex items-start gap-2.5 text-sm text-muted-foreground">
+                    <Check className={`mt-0.5 h-4 w-4 shrink-0 ${i === 0 ? "text-accent" : "text-muted-foreground/40"}`} aria-hidden="true" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p className="mt-6 text-center text-xs text-muted-foreground">The roadmap can change. Nothing here is a delivery date.</p>
+      </div>
+    </section>
+
+    {/* Savings calculator */}
+    <section id="calculator" className="container py-20 md:py-28">
+      <div className="mx-auto mb-12 max-w-2xl text-center">
+        <p className="text-sm font-semibold uppercase tracking-wider text-primary">Time calculator</p>
+        <h2 className="mt-3 text-3xl md:text-4xl">What could your time be worth?</h2>
+        <p className="mt-4 text-muted-foreground">Enter your own numbers to see a simple estimate and the plan that fits.</p>
+      </div>
+      <SavingsCalculator />
     </section>
 
     {/* Pricing */}
