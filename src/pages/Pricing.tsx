@@ -40,7 +40,7 @@ const Pricing = () => (
             Pricing that <span className="text-gradient">makes sense</span>
           </h1>
           <p className="mt-4 text-lg text-muted-foreground">
-            Three simple monthly plans. Every plan keeps you in control of what gets sent.
+            Three simple plans, paid monthly or yearly. Every plan keeps you in control of what gets sent.
           </p>
         </div>
         <PricingPlans />

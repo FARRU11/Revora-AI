@@ -9,6 +9,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { ProductPreview } from "@/components/revora/ProductPreview";
 import { PricingPlans } from "@/components/revora/PricingPlans";
 import { SavingsCalculator } from "@/components/revora/SavingsCalculator";
+import { InteractiveDemo } from "@/components/revora/InteractiveDemo";
 import { faqs, plans } from "@/data/plans";
 
 const steps = [
@@ -145,7 +146,8 @@ const Index = () => (
     </section>
 
     {/* How it works */}
-    <section id="how-it-works" className="container py-20 md:py-28">
+    <section id="how-it-works" className="py-20 md:py-28">
+      <div className="container">
       <div className="mx-auto max-w-2xl text-center">
         <p className="text-sm font-semibold uppercase tracking-wider text-primary">How it works</p>
         <h2 className="mt-3 text-3xl md:text-4xl">From “who should I contact?” to a ready-to-send email</h2>
@@ -162,10 +164,24 @@ const Index = () => (
           </li>
         ))}
       </ol>
+      </div>
+    </section>
+
+    {/* Interactive demo */}
+    <section id="demo" className="bg-secondary/50 py-20 md:py-28">
+      <div className="container">
+        <div className="mx-auto mb-10 max-w-2xl text-center">
+          <p className="text-sm font-semibold uppercase tracking-wider text-primary">Try it</p>
+          <h2 className="mt-3 text-3xl md:text-4xl">See Revora work in under a minute</h2>
+          <p className="mt-4 text-muted-foreground">Pick an example and click through, or press play.</p>
+        </div>
+        <InteractiveDemo />
+      </div>
     </section>
 
     {/* Features */}
-    <section id="features" className="bg-secondary/50 py-20 md:py-28">
+    <section id="features" className="py-20 md:py-28">
+      <div className="container">
       <div className="container">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-semibold uppercase tracking-wider text-primary">Features</p>
@@ -186,10 +202,12 @@ const Index = () => (
           ))}
         </div>
       </div>
+      </div>
     </section>
 
     {/* Without vs with */}
-    <section className="container py-20 md:py-28">
+    <section className="bg-secondary/50 py-20 md:py-28">
+      <div className="container">
       <div className="mx-auto max-w-2xl text-center">
         <p className="text-sm font-semibold uppercase tracking-wider text-primary">Why Revora</p>
         <h2 className="mt-3 text-3xl md:text-4xl">Less research and typing. More real conversations.</h2>
@@ -218,10 +236,11 @@ const Index = () => (
           </ul>
         </div>
       </div>
+      </div>
     </section>
 
     {/* Who it's for */}
-    <section className="bg-secondary/50 py-20 md:py-28">
+    <section className="py-20 md:py-28">
       <div className="container">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-semibold uppercase tracking-wider text-primary">Who it's for</p>
@@ -242,7 +261,8 @@ const Index = () => (
     </section>
 
     {/* Principles */}
-    <section className="container py-20 md:py-28">
+    <section className="bg-secondary/50 py-20 md:py-28">
+      <div className="container">
       <div className="mx-auto max-w-2xl text-center">
         <p className="text-sm font-semibold uppercase tracking-wider text-primary">Built to be trusted</p>
         <h2 className="mt-3 text-3xl md:text-4xl">AI that helps, with you in charge</h2>
@@ -261,10 +281,11 @@ const Index = () => (
           </div>
         ))}
       </div>
+      </div>
     </section>
 
     {/* Roadmap */}
-    <section id="roadmap" className="bg-secondary/50 py-20 md:py-28">
+    <section id="roadmap" className="py-20 md:py-28">
       <div className="container">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-semibold uppercase tracking-wider text-primary">Roadmap</p>
@@ -294,17 +315,19 @@ const Index = () => (
     </section>
 
     {/* Savings calculator */}
-    <section id="calculator" className="container py-20 md:py-28">
+    <section id="calculator" className="bg-secondary/50 py-20 md:py-28">
+      <div className="container">
       <div className="mx-auto mb-12 max-w-2xl text-center">
         <p className="text-sm font-semibold uppercase tracking-wider text-primary">Time calculator</p>
         <h2 className="mt-3 text-3xl md:text-4xl">What could your time be worth?</h2>
         <p className="mt-4 text-muted-foreground">Enter your own numbers to see a simple estimate and the plan that fits.</p>
       </div>
       <SavingsCalculator />
+      </div>
     </section>
 
     {/* Pricing */}
-    <section id="pricing" className="bg-secondary/50 py-20 md:py-28">
+    <section id="pricing" className="py-20 md:py-28">
       <div className="container">
         <div className="mx-auto mb-14 max-w-2xl text-center">
           <p className="text-sm font-semibold uppercase tracking-wider text-primary">Pricing</p>
@@ -316,7 +339,8 @@ const Index = () => (
     </section>
 
     {/* FAQ */}
-    <section id="faq" className="container max-w-3xl py-20 md:py-28">
+    <section id="faq" className="bg-secondary/50 py-20 md:py-28">
+      <div className="container max-w-3xl">
       <div className="text-center">
         <p className="text-sm font-semibold uppercase tracking-wider text-primary">FAQ</p>
         <h2 className="mt-3 text-3xl md:text-4xl">Questions, answered honestly</h2>
@@ -329,6 +353,7 @@ const Index = () => (
           </AccordionItem>
         ))}
       </Accordion>
+      </div>
     </section>
 
     {/* Final CTA */}

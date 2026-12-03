@@ -6,6 +6,7 @@ import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/s
 import { Logo } from "@/components/revora/Logo";
 
 const links = [
+  { label: "Demo", to: { pathname: "/", hash: "#demo" } },
   { label: "Features", to: { pathname: "/", hash: "#features" } },
   { label: "How it works", to: { pathname: "/", hash: "#how-it-works" } },
   { label: "Pricing", to: { pathname: "/pricing" } },
