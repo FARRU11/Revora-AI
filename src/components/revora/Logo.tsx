@@ -15,7 +15,7 @@ export const LogoMark = ({ className = "h-9 w-9" }: { className?: string }) => (
 export const Logo = () => (
   <Link to="/" className="flex items-center gap-2.5" aria-label="Revora home">
     <LogoMark />
-    <span className="font-display text-xl font-bold tracking-tight" style={{ fontFamily: "Outfit, Inter, sans-serif" }}>
+    <span className="font-display text-xl font-bold tracking-tight" style={{ fontFamily: "'Plus Jakarta Sans', Inter, sans-serif" }}>
       Revora
     </span>
   </Link>

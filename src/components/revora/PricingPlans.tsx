@@ -58,7 +58,7 @@ export const PricingPlans = () => {
               <p className="mt-1 min-h-[3rem] text-sm text-muted-foreground">{p.tagline}</p>
 
               <div className="mt-5 flex items-baseline gap-1">
-                <span className="text-5xl font-bold tracking-tight" style={{ fontFamily: "Outfit, Inter, sans-serif" }}>
+                <span className="text-5xl font-bold tracking-tight" style={{ fontFamily: "'Plus Jakarta Sans', Inter, sans-serif" }}>
                   {money(perMonth)}
                 </span>
                 <span className="text-muted-foreground">/ month</span>

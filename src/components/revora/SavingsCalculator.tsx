@@ -63,7 +63,7 @@ export const SavingsCalculator = () => {
             </span>
             <div>
               <p className="text-sm text-muted-foreground">Estimated time saved</p>
-              <p className="text-3xl font-bold" style={{ fontFamily: "Outfit, Inter, sans-serif" }}>
+              <p className="text-3xl font-bold" style={{ fontFamily: "'Plus Jakarta Sans', Inter, sans-serif" }}>
                 {Math.round(hoursSaved).toLocaleString()} hours<span className="text-base font-medium text-muted-foreground"> / month</span>
               </p>
             </div>
@@ -74,7 +74,7 @@ export const SavingsCalculator = () => {
             </span>
             <div>
               <p className="text-sm text-muted-foreground">Worth about</p>
-              <p className="text-3xl font-bold" style={{ fontFamily: "Outfit, Inter, sans-serif" }}>
+              <p className="text-3xl font-bold" style={{ fontFamily: "'Plus Jakarta Sans', Inter, sans-serif" }}>
                 ${Math.round(valueSaved).toLocaleString()}<span className="text-base font-medium text-muted-foreground"> / month</span>
               </p>
             </div>

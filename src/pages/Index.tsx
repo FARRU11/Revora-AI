@@ -110,8 +110,8 @@ const Index = () => (
 
     {/* Hero */}
     <section className="relative overflow-hidden bg-hero">
-      <div className="blob -left-24 top-0 h-[26rem] w-[26rem] bg-[#FFE4E1] dark:bg-[#FFB7B2]/20" aria-hidden="true" />
-      <div className="blob -right-24 top-40 h-[28rem] w-[28rem] bg-[#E6E6FA] dark:bg-[#E6E6FA]/10" style={{ animationDelay: "-3s" }} aria-hidden="true" />
+      <div className="blob -left-24 top-0 h-[26rem] w-[26rem] bg-[#D8EEE4] dark:bg-[#2F7F68]/20" aria-hidden="true" />
+      <div className="blob -right-24 top-40 h-[28rem] w-[28rem] bg-[#E8EFF4] dark:bg-[#8FB8C8]/10" style={{ animationDelay: "-3s" }} aria-hidden="true" />
       <div className="container relative pb-16 pt-16 text-center md:pb-24 md:pt-24">
         <span className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-sm font-medium text-primary">
           <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" /> Early access is open
@@ -120,7 +120,7 @@ const Index = () => (
         <h1 className="animate-fade-up delay-100 mx-auto mt-6 max-w-4xl text-4xl sm:text-6xl lg:text-7xl">
           Find better prospects.
           <br />
-          Write outreach that sounds <span className="font-hand text-[1.25em] text-primary">human.</span>
+          Write outreach that sounds <span className="font-hand text-[1.15em] text-primary">human.</span>
         </h1>
 
         <p className="animate-fade-up delay-200 mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
