@@ -3,8 +3,12 @@
 **AI prospecting and personalised outreach for B2B teams.** Revora finds companies that fit your ideal customer,
 researches them, scores them and drafts personalised emails. You approve every message.
 
-This repository is the Revora marketing website: landing page, pricing and an early-access sign-up page.
-The product itself is still in development.
+This repository holds the Revora website and a **working product demo**:
+
+- **`/app`**: try the workflow: ideal customer profile → find & score prospects (with plain-English reasons) → email drafts you edit and approve → do-not-contact list → plan usage limits.
+- **`/roadmap`**: an honest list of what is live, what is demo-only and what is still needed (backend, real AI, real data, sending, legal review, billing).
+
+The demo uses **fictional sample companies** (`.example` domains) and rule-based scoring/drafts in place of AI. Nothing is sent, and data stays in the visitor's browser. Demo logic lives in [`src/demo/engine.ts`](src/demo/engine.ts).
 
 **🔗 Live site:** https://farru11.github.io/Revora-AI/
 

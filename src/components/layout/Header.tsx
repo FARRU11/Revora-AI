@@ -7,10 +7,11 @@ import { Logo } from "@/components/revora/Logo";
 import { ThemeToggle } from "@/components/revora/ThemeToggle";
 
 const links = [
-  { label: "Demo", to: { pathname: "/", hash: "#demo" } },
+  { label: "Try the demo", to: { pathname: "/app" } },
   { label: "Features", to: { pathname: "/", hash: "#features" } },
   { label: "How it works", to: { pathname: "/", hash: "#how-it-works" } },
   { label: "Pricing", to: { pathname: "/pricing" } },
+  { label: "Roadmap", to: { pathname: "/roadmap" } },
   { label: "FAQ", to: { pathname: "/", hash: "#faq" } },
 ];
 
@@ -29,7 +30,7 @@ const Header = () => {
               key={l.label}
               to={l.to}
               className={`rounded-md px-3 py-2 text-sm font-medium transition-colors hover:text-primary ${
-                l.to.pathname === "/pricing" && pathname === "/pricing" ? "text-primary" : "text-muted-foreground"
+                l.to.pathname !== "/" && pathname === l.to.pathname ? "text-primary" : "text-muted-foreground"
               }`}
             >
               {l.label}
