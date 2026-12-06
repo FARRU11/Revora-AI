@@ -29,10 +29,7 @@ const Cell = ({ v }: { v: string | boolean }) =>
 
 const Pricing = () => (
   <main>
-    <SEO
-      title="Pricing | Revora"
-      description="Revora plans start at $15 a month. Starter $15, Growth $30, Scale $100. 14-day free trial when early access opens."
-    />
+    <SEO path="/pricing" />
     <section className="bg-hero">
       <div className="container py-16 md:py-24">
         <div className="mx-auto mb-14 max-w-2xl text-center">

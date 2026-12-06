@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 
 const NotFound = () => (
   <main className="bg-hero">
-    <SEO title="Page not found | Revora" description="This page does not exist." />
+    <SEO title="Page not found | Revora" description="This page does not exist." noindex />
     <div className="container flex min-h-[60vh] flex-col items-center justify-center py-20 text-center">
       <p className="text-gradient text-7xl font-bold" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>404</p>
       <h1 className="mt-4 text-3xl">We can't find that page</h1>

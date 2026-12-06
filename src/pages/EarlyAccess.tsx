@@ -61,7 +61,7 @@ const EarlyAccess = () => {
 
   return (
     <main className="bg-hero">
-      <SEO title="Join early access | Revora" description="Join the Revora early-access list and get a 14-day free trial when your spot opens." />
+      <SEO path="/early-access" />
       <div className="container grid items-start gap-12 py-16 md:py-24 lg:grid-cols-[1fr_1.1fr]">
         <div className="max-w-lg">
           <h1 className="text-4xl md:text-5xl">

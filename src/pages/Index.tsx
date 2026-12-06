@@ -10,7 +10,7 @@ import { ProductPreview } from "@/components/revora/ProductPreview";
 import { PricingPlans } from "@/components/revora/PricingPlans";
 import { SavingsCalculator } from "@/components/revora/SavingsCalculator";
 import { InteractiveDemo } from "@/components/revora/InteractiveDemo";
-import { faqs, plans } from "@/data/plans";
+import { faqs } from "@/data/plans";
 
 const steps = [
   { n: "1", title: "Describe your ideal customer", text: "Tell Revora who you want to reach: industry, location, company size and the problem you solve." },
@@ -95,18 +95,7 @@ const principles = [
 
 const Index = () => (
   <main>
-    <SEO
-      title="Revora | AI prospecting and personalised outreach for B2B teams"
-      description="Revora finds companies that fit your ideal customer, researches them, scores them and drafts personalised emails. You approve every message. Plans from $15 a month."
-      jsonLd={{
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        name: "Revora",
-        applicationCategory: "BusinessApplication",
-        description: "AI-assisted B2B prospecting and outreach platform.",
-        offers: plans.map((p) => ({ "@type": "Offer", name: p.name, price: p.price, priceCurrency: "USD" })),
-      }}
-    />
+    <SEO path="/" />
 
     {/* Hero */}
     <section className="relative overflow-hidden bg-hero">

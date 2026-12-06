@@ -75,7 +75,7 @@ const DemoApp = () => {
 
   return (
     <main className="container max-w-6xl py-10">
-      <SEO title="Revora demo: try the workflow" description="Try Revora's prospecting workflow with sample data: ideal customer profile, lead scoring with reasons, drafts with human approval and a suppression list." />
+      <SEO path="/app" />
 
       <div className="mb-6 flex items-start gap-3 rounded-2xl border border-amber-500/40 bg-amber-50 p-4 text-sm text-amber-950 dark:bg-amber-950/30 dark:text-amber-100">
         <Info className="mt-0.5 h-4 w-4 shrink-0" />

@@ -61,7 +61,7 @@ const icon = (s: Status) =>
 
 const Roadmap = () => (
   <main className="container max-w-4xl py-14">
-    <SEO title="Revora roadmap: what's built and what's next" description="An honest status of Revora: what works today, what is demo-only, and what is needed to finish the product." />
+    <SEO path="/roadmap" />
     <h1 className="text-4xl font-bold md:text-5xl">What's built, and <span className="font-serif italic text-primary">what's next</span></h1>
     <p className="mt-4 text-lg text-muted-foreground">
       Revora is early. This page shows exactly where it stands, so nobody has to guess.
