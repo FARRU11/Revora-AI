@@ -6,7 +6,7 @@
 Find companies that fit your ideal customer, research them, score them, and draft personalised emails.
 **You approve every message.**
 
-[**Live site**](https://farru11.github.io/Revora-AI/) · [**Try the demo**](https://farru11.github.io/Revora-AI/app/) · [**Roadmap**](https://farru11.github.io/Revora-AI/roadmap/) · [**Pricing**](https://farru11.github.io/Revora-AI/pricing/)
+[**Live site**](https://farru11.github.io/Revora-AI/) · [**Try the demo**](https://farru11.github.io/Revora-AI/demo/) · [**Roadmap**](https://farru11.github.io/Revora-AI/roadmap/) · [**Pricing**](https://farru11.github.io/Revora-AI/pricing/)
 
 ![Status](https://img.shields.io/badge/status-early%20access-0f5a43)
 ![Demo](https://img.shields.io/badge/demo-sample%20data-b45309)
@@ -64,13 +64,34 @@ npm run build        # production build + static pages for search engines
 
 ```
 src/
-  pages/        Home, Pricing, Early access, Roadmap, Demo (/app)
+  pages/        Home, Pricing, Early access, Roadmap, Demo (/demo), real app (/app)
   demo/         Demo engine: sample data, scoring, drafts, suppression list
   data/         plans.ts (plans, FAQ) and seo.ts (titles, descriptions, structured data)
   components/   Site layout and UI components
 scripts/
   prerender.mjs Writes per-page HTML, sitemap.xml and llms.txt after the build
 ```
+
+## Connect the backend
+
+The real app (`/app`) needs a free Supabase project for accounts, saved data and the server functions.
+Until it is connected, `/app` explains that and points to the sample demo at `/demo`.
+
+1. Create a project at supabase.com (free tier is enough to start). Name it `revora` and save the database password.
+2. Install the database and functions. Ask Claude to do it for you, or do it by hand:
+   - SQL Editor: paste and run [`supabase/migrations/20261208000000_init.sql`](supabase/migrations/20261208000000_init.sql).
+   - Deploy `supabase/functions/api` normally, and `supabase/functions/unsubscribe` with JWT verification **off**
+     (it is opened from email links): `supabase functions deploy unsubscribe --no-verify-jwt`.
+3. Add a secret named `UNSUB_SECRET` (any long random text) under **Edge Functions > Secrets**. It signs the unsubscribe links.
+4. **Authentication > URL Configuration:** set Site URL to `https://farru11.github.io/Revora-AI/` and add
+   `https://farru11.github.io/Revora-AI/**` to Redirect URLs.
+5. In this repo, **Settings > Secrets and variables > Actions > Variables**, add `VITE_SUPABASE_URL` and
+   `VITE_SUPABASE_ANON_KEY` (the publishable key), then re-run the deploy workflow.
+
+Test the backend rules any time with `npm run test:backend`.
+
+Known limits: Supabase's built-in sign-up emails are rate limited (add your own email sender before real launch),
+and Revora does not send emails itself yet. Approved drafts are copied or opened in your own email app.
 
 ## Setup checklist
 

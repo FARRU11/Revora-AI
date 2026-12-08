@@ -9,6 +9,7 @@ import Index from "./pages/Index";
 import Pricing from "./pages/Pricing";
 import EarlyAccess from "./pages/EarlyAccess";
 import DemoApp from "./pages/DemoApp";
+import Workspace from "./pages/Workspace";
 import Roadmap from "./pages/Roadmap";
 import NotFound from "./pages/NotFound";
 import Header from "./components/layout/Header";
@@ -69,7 +70,8 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/early-access" element={<EarlyAccess />} />
-            <Route path="/app" element={<DemoApp />} />
+            <Route path="/demo" element={<DemoApp />} />
+            <Route path="/app" element={<Workspace />} />
             <Route path="/roadmap" element={<Roadmap />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

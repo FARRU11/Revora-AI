@@ -76,7 +76,7 @@ write(
 
 ## Status
 - Early access. The product is not generally available yet and Revora has no customers to cite.
-- The live demo at ${url("/app")} uses fictional sample companies and rule-based scoring in place of AI. Nothing is sent.
+- The live demo at ${url("/demo")} uses fictional sample companies and rule-based scoring in place of AI. Nothing is sent.
 - What is built and what is still to build: ${url("/roadmap")}
 
 ## Plans (launch targets, may change before public launch)

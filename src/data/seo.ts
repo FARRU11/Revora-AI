@@ -36,7 +36,7 @@ export const pages: Record<string, PageSeo> = {
     h1: "What's built, and what's next",
     lead: "Revora is early. This page lists what is live, what only works in the demo with sample data, and what is still to build: accounts, real AI research, real company data, email sending, legal review and billing.",
   },
-  "/app": {
+  "/demo": {
     title: "Revora demo: try the workflow",
     description:
       "Try Revora's prospecting workflow with sample data: ideal customer profile, lead scoring with reasons, drafts with human approval and a suppression list.",

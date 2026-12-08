@@ -124,7 +124,7 @@ const Index = () => (
             </Link>
           </Button>
           <Button asChild variant="outline" className="h-12 px-8 text-base">
-            <Link to="/app">Try the live demo</Link>
+            <Link to="/demo">Try the live demo</Link>
           </Button>
         </div>
         <p className="mt-4 text-sm text-muted-foreground">Plans from $15 a month. 14-day free trial when we open.</p>

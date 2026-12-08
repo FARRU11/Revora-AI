@@ -7,7 +7,8 @@ import { Logo } from "@/components/revora/Logo";
 import { ThemeToggle } from "@/components/revora/ThemeToggle";
 
 const links = [
-  { label: "Try the demo", to: { pathname: "/app" } },
+  { label: "Try the demo", to: { pathname: "/demo" } },
+  { label: "Sign in", to: { pathname: "/app" } },
   { label: "Features", to: { pathname: "/", hash: "#features" } },
   { label: "How it works", to: { pathname: "/", hash: "#how-it-works" } },
   { label: "Pricing", to: { pathname: "/pricing" } },

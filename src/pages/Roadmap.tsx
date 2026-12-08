@@ -10,27 +10,27 @@ type Item = { name: string; status: Status; detail: string; tool?: string; cost?
 // Costs are rough starting estimates to check before buying anything.
 const phases: { title: string; goal: string; items: Item[] }[] = [
   {
-    title: "Now: working demo",
-    goal: "Show the full workflow so stakeholders and judges can try it.",
+    title: "Built",
+    goal: "A working product you can sign in to, once the backend is connected (see README).",
     items: [
       { name: "Marketing site, pricing, early-access page", status: "done", detail: "Live on GitHub Pages." },
-      { name: "Ideal customer profile form", status: "demo", detail: "Works. Saved in the browser only." },
-      { name: "Prospect search", status: "demo", detail: "Returns fictional sample companies, not real ones." },
-      { name: "Lead scoring with plain-English reasons", status: "demo", detail: "Transparent rule-based score. The AI research step comes later." },
-      { name: "Email drafts with human approval", status: "demo", detail: "Template drafts you can edit, approve or reject." },
-      { name: "Do-not-contact (suppression) list", status: "demo", detail: "Blocks drafts for listed emails and domains." },
-      { name: "Plan usage limits", status: "demo", detail: "Counters shown using Starter limits." },
+      { name: "Sample demo (/demo)", status: "demo", detail: "Fictional companies, runs only in the browser. For showing the idea without an account." },
+      { name: "Accounts and private saved data", status: "done", detail: "Email sign-up and sign-in. Each user can only see their own data." },
+      { name: "Lead import", status: "done", detail: "Add leads by hand or import a CSV. You bring the list; Revora does not sell lead data yet." },
+      { name: "Website research and scoring with sources", status: "done", detail: "Reads each company's public homepage and scores it against your ideal customer. Every point has a reason and a source link. Rule-based, not AI." },
+      { name: "Email drafts with human approval", status: "done", detail: "Template drafts you edit, approve or reject. Nothing is sent by Revora." },
+      { name: "Do-not-contact list and unsubscribe link", status: "done", detail: "Blocked people are never drafted. The unsubscribe link in drafts adds people to the list automatically." },
+      { name: "Plan limits", status: "done", detail: "Starter limits (50 leads, 100 drafts a month) are enforced by the database." },
     ],
   },
   {
-    title: "Phase 1: real accounts and real AI",
-    goal: "First paying users can sign in and get genuinely researched leads.",
+    title: "Phase 1: smarter and more real",
+    goal: "Better research and better data.",
     items: [
-      { name: "Backend, database and logins", status: "todo", detail: "Save users, prospects, drafts and suppression lists securely.", tool: "Supabase or Firebase", cost: "Free tier to start" },
-      { name: "AI research and writing", status: "todo", detail: "Read each company's website and write the score reasons and email. Keys stay on the server.", tool: "Gemini / Claude / OpenAI API", cost: "Usage-based, roughly cents per prospect" },
-      { name: "Real company and contact data", status: "todo", detail: "Find real businesses and verified work emails.", tool: "Apollo or similar data provider", cost: "Paid plan needed for API access" },
-      { name: "Website reader", status: "todo", detail: "Fetch public company pages for the AI to read.", tool: "Server function + fetch / scraping API", cost: "Free to low" },
-      { name: "CSV import of your own lead list", status: "todo", detail: "Bring existing leads in." },
+      { name: "AI research and writing", status: "todo", detail: "Replace the rule-based scoring and templates with AI that reads the site and writes the email. Keys stay on the server.", tool: "Gemini / Claude / OpenAI API", cost: "Usage-based, roughly cents per prospect" },
+      { name: "Real company and contact data", status: "todo", detail: "Find companies automatically and get contact details.", tool: "Apollo or similar data provider", cost: "Paid plan needed for API access" },
+      { name: "Email verification", status: "todo", detail: "Check addresses before showing them. Today emails are marked as not verified.", tool: "Email verification service", cost: "Pay per check" },
+      { name: "Password reset and Google sign-in", status: "todo", detail: "Basic sign-in works today; recovery and social login are not built." },
     ],
   },
   {
@@ -68,7 +68,7 @@ const Roadmap = () => (
     </p>
     <div className="mt-4 flex flex-wrap gap-4 text-sm">
       <span className="flex items-center gap-1.5">{icon("done")} Live</span>
-      <span className="flex items-center gap-1.5">{icon("demo")} Works in the demo (sample data)</span>
+      <span className="flex items-center gap-1.5">{icon("demo")} Works with limits (see note)</span>
       <span className="flex items-center gap-1.5">{icon("todo")} Still to build</span>
     </div>
 
@@ -101,7 +101,7 @@ const Roadmap = () => (
 
     <p className="mt-10 text-xs text-muted-foreground">Tools and costs are early estimates and will be confirmed before anything is bought.</p>
     <div className="mt-6 flex flex-wrap gap-3">
-      <Button asChild variant="hero"><Link to="/app">Try the demo</Link></Button>
+      <Button asChild variant="hero"><Link to="/demo">Try the demo</Link></Button>
       <Button asChild variant="outline"><Link to="/early-access">Join early access</Link></Button>
     </div>
   </main>

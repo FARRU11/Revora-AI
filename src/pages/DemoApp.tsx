@@ -75,14 +75,14 @@ const DemoApp = () => {
 
   return (
     <main className="container max-w-6xl py-10">
-      <SEO path="/app" />
+      <SEO path="/demo" />
 
       <div className="mb-6 flex items-start gap-3 rounded-2xl border border-amber-500/40 bg-amber-50 p-4 text-sm text-amber-950 dark:bg-amber-950/30 dark:text-amber-100">
         <Info className="mt-0.5 h-4 w-4 shrink-0" />
         <p>
           <strong>Working demo with sample data.</strong> Companies, people and emails are fictional (domains end in <code>.example</code>).
           Scoring and drafts use simple rules that stand in for the AI step, and nothing is sent. Your data stays in this browser.{" "}
-          <Link to="/roadmap" className="underline">See what's still needed for the full product →</Link>
+          <Link to="/app" className="underline">Open the real app →</Link> · <Link to="/roadmap" className="underline">What's still needed →</Link>
         </p>
       </div>
 
