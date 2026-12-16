@@ -1,12 +1,16 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import { sign } from "../api/lib.ts";
 
-// Public page opened from the link in an email. The signature proves the link came from Revora for this lead.
+// Same signing as supabase/functions/api/lib.ts (kept here so this function deploys on its own).
+async function sign(secret: string, id: string): Promise<string> {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(id)));
+  return Array.from(sig, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// Opened from the link in an email. The signature proves the link came from Revora for this lead.
+// Plain text on purpose: Supabase serves HTML from functions as plain text on its default domain.
 const page = (msg: string, status = 200) =>
-  new Response(
-    `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Unsubscribe</title><body style="font-family:system-ui,sans-serif;max-width:32rem;margin:4rem auto;padding:0 1rem"><p>${msg}</p></body>`,
-    { status, headers: { "Content-Type": "text/html; charset=utf-8" } },
-  );
+  new Response(msg, { status, headers: { "Content-Type": "text/plain; charset=utf-8" } });
 
 Deno.serve(async (req) => {
   const q = new URL(req.url).searchParams;
