@@ -131,3 +131,8 @@ begin
   return new;
 end $$;
 create trigger suppress_open_drafts after insert on public.suppression for each row execute function public.suppress_open_drafts();
+
+-- Trigger helpers are not meant to be called through the public API.
+revoke all on function public.guard_lead() from public, anon, authenticated;
+revoke all on function public.guard_draft() from public, anon, authenticated;
+revoke all on function public.suppress_open_drafts() from public, anon, authenticated;
