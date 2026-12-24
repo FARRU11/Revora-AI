@@ -33,7 +33,7 @@ const fail = (e: unknown) => toast.error(e instanceof Error ? e.message : (e as 
 
 // ---------- Sign in / sign up ----------
 const AuthForm = () => {
-  const [mode, setMode] = useState<"in" | "up">("in");
+  const [mode, setMode] = useState<"in" | "up" | "reset">("in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -41,12 +41,18 @@ const AuthForm = () => {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setBusy(true);
+    const here = window.location.origin + window.location.pathname;
     try {
-      if (mode === "in") {
+      if (mode === "reset") {
+        const { error } = await supabase!.auth.resetPasswordForEmail(email, { redirectTo: here });
+        if (error) throw error;
+        // Same message whether or not the account exists, so nobody can probe for registered emails.
+        toast.success("If that email has an account, a reset link is on its way.");
+      } else if (mode === "in") {
         const { error } = await supabase!.auth.signInWithPassword({ email, password });
         if (error) throw error;
       } else {
-        const { data, error } = await supabase!.auth.signUp({ email, password, options: { emailRedirectTo: window.location.href } });
+        const { data, error } = await supabase!.auth.signUp({ email, password, options: { emailRedirectTo: here } });
         if (error) throw error;
         if (!data.session) toast.success("Check your email and click the confirmation link, then sign in.");
       }
@@ -59,21 +65,47 @@ const AuthForm = () => {
 
   return (
     <form onSubmit={submit} className="mx-auto max-w-md space-y-4 rounded-3xl border bg-card p-6">
-      <h2 className="text-2xl font-semibold">{mode === "in" ? "Sign in" : "Create your account"}</h2>
+      <h2 className="text-2xl font-semibold">{mode === "in" ? "Sign in" : mode === "up" ? "Create your account" : "Reset your password"}</h2>
       <div className="space-y-2">
         <Label htmlFor="em">Email</Label>
         <Input id="em" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
       </div>
-      <div className="space-y-2">
+      {mode !== "reset" && <div className="space-y-2">
         <Label htmlFor="pw">Password (8+ characters)</Label>
         <Input id="pw" type="password" required minLength={8} autoComplete={mode === "in" ? "current-password" : "new-password"} value={password} onChange={(e) => setPassword(e.target.value)} />
-      </div>
-      <Button type="submit" variant="hero" className="w-full" disabled={busy}>{mode === "in" ? "Sign in" : "Sign up"}</Button>
+      </div>}
+      <Button type="submit" variant="hero" className="w-full" disabled={busy}>{mode === "in" ? "Sign in" : mode === "up" ? "Sign up" : "Email me a reset link"}</Button>
+      {mode === "in" && <button type="button" className="text-sm underline" onClick={() => setMode("reset")}>Forgot password?</button>}
       <p className="text-sm text-muted-foreground">
-        {mode === "in" ? "New here? " : "Already have an account? "}
+        {mode === "in" ? "New here? " : mode === "up" ? "Already have an account? " : "Remembered it? "}
         <button type="button" className="underline" onClick={() => setMode(mode === "in" ? "up" : "in")}>{mode === "in" ? "Create an account" : "Sign in"}</button>
         {" · "}<Link to="/demo" className="underline">Try the sample demo instead</Link>
       </p>
+    </form>
+  );
+};
+
+// Shown after opening the link in a password reset email.
+const NewPassword = ({ onDone }: { onDone: () => void }) => {
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    const { error } = await supabase!.auth.updateUser({ password });
+    setBusy(false);
+    if (error) return fail(error);
+    toast.success("Password changed. You are signed in.");
+    onDone();
+  };
+  return (
+    <form onSubmit={submit} className="mx-auto max-w-md space-y-4 rounded-3xl border bg-card p-6">
+      <h2 className="text-2xl font-semibold">Choose a new password</h2>
+      <div className="space-y-2">
+        <Label htmlFor="npw">New password (8+ characters)</Label>
+        <Input id="npw" type="password" required minLength={8} autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+      </div>
+      <Button type="submit" variant="hero" className="w-full" disabled={busy}>Save new password</Button>
     </form>
   );
 };
@@ -383,11 +415,16 @@ const Signed = ({ session }: { session: Session }) => {
 const Workspace = () => {
   const [session, setSession] = useState<Session | null>(null);
   const [ready, setReady] = useState(!supabase);
+  const [recovering, setRecovering] = useState(false);
 
   useEffect(() => {
     if (!supabase) return;
     supabase.auth.getSession().then(({ data }) => { setSession(data.session); setReady(true); });
-    const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    const { data } = supabase.auth.onAuthStateChange((e, s) => {
+      setSession(s);
+      if (e === "PASSWORD_RECOVERY") setRecovering(true);
+      if (e === "SIGNED_OUT") setRecovering(false);
+    });
     return () => data.subscription.unsubscribe();
   }, []);
 
@@ -400,7 +437,7 @@ const Workspace = () => {
           <p className="mt-3 text-muted-foreground">Accounts and saving need a Supabase project (setup steps are in the README). You can still try the full workflow with sample data.</p>
           <Button asChild variant="hero" className="mt-5"><Link to="/demo">Try the sample demo</Link></Button>
         </div>
-      ) : !ready ? null : !session ? <AuthForm /> : <Signed session={session} />}
+      ) : !ready ? null : !session ? <AuthForm /> : recovering ? <NewPassword onDone={() => setRecovering(false)} /> : <Signed session={session} />}
     </main>
   );
 };
