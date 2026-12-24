@@ -88,6 +88,12 @@ Until it is connected, `/app` explains that and points to the sample demo at `/d
 5. In this repo, **Settings > Secrets and variables > Actions > Variables**, add `VITE_SUPABASE_URL` and
    `VITE_SUPABASE_ANON_KEY` (the publishable key), then re-run the deploy workflow.
 
+6. Optional, paid: real AI scoring and emails. Run
+   [`supabase/migrations/20261224000000_ai_calls.sql`](supabase/migrations/20261224000000_ai_calls.sql), deploy `api` again,
+   then add your Anthropic API key as a secret named `ANTHROPIC_API_KEY` under **Edge Functions > Secrets**. Never put it in this
+   repo or in a `VITE_` variable. Without the key, the app keeps using the free rules. The migration caps AI calls per month;
+   also set a spend limit in the Anthropic Console.
+
 Test the backend rules any time with `npm run test:backend`.
 
 Known limits: Supabase's built-in sign-up emails are rate limited (add your own email sender before real launch),

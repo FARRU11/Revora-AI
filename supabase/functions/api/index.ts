@@ -1,4 +1,6 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
+import Anthropic from "npm:@anthropic-ai/sdk@1.25.0";
+import { aiEmail, aiScore } from "./ai.ts";
 import { draftEmail, extractSite, isPrivateIp, scoreLead, sign, type Icp, type Lead, type Research } from "./lib.ts";
 
 const cors = {
@@ -82,6 +84,20 @@ Deno.serve(async (req) => {
   const { data: icpRow } = await db.from("icps").select("*").maybeSingle();
   const icp: Icp = { industry: "", keywords: [], offer: "", sender_name: "", sender_address: "", ...icpRow };
 
+  // Runs one paid AI call, or returns null so the caller keeps the free rules: no key, limit reached, or the AI failed.
+  const tryAi = async <T>(fn: (client: Anthropic) => Promise<T>): Promise<T | null> => {
+    const apiKey = Deno.env.get("ANTHROPIC_API_KEY");
+    if (!apiKey) return null;
+    try {
+      const { data: allowed, error } = await db.rpc("take_ai_call");
+      if (error) throw new Error(error.message);
+      return allowed === true ? await fn(new Anthropic({ apiKey, timeout: 30_000, maxRetries: 1 })) : null;
+    } catch (e) {
+      console.error("AI step failed, using rules:", e instanceof Error ? e.message : e);
+      return null;
+    }
+  };
+
   if (body.action === "research") {
     let research: Research | null = null;
     let err: string | undefined;
@@ -90,12 +106,14 @@ Deno.serve(async (req) => {
     } catch (e) {
       err = e instanceof Error ? e.message : "unreachable";
     }
-    const { score, reasons } = scoreLead(lead as Lead, icp, research, err);
+    const site = research;
+    const ai = site && await tryAi((c) => aiScore(c, lead as Lead, icp, site));
+    const { score, reasons } = ai ?? scoreLead(lead as Lead, icp, research, err);
     const { error } = await db.from("leads").update({
       research, score, reasons, researched_at: new Date().toISOString(),
     }).eq("id", lead.id);
     if (error) return json({ error: error.message }, 400);
-    return json({ score, reasons, readable: !!research });
+    return json({ score, reasons, readable: !!research, ai: !!ai });
   }
 
   if (body.action === "draft") {
@@ -104,11 +122,17 @@ Deno.serve(async (req) => {
     const unsub = secret
       ? `${Deno.env.get("SUPABASE_URL")}/functions/v1/unsubscribe?l=${lead.id}&s=${await sign(secret, lead.id)}`
       : undefined;
-    const d = draftEmail(lead as Lead, icp, lead.research as Research | null, unsub);
+    const site = lead.research as Research | null;
+    const d = draftEmail(lead as Lead, icp, site, unsub);
     // The database refuses this insert when the person is on the do-not-contact list or the monthly limit is used up.
     const { data, error } = await db.from("drafts").insert({ lead_id: lead.id, ...d }).select().single();
     if (error) return json({ error: error.message }, 400);
-    return json({ draft: data, unsubscribe_link: !!unsub });
+    // The template is saved first, so a blocked person never costs an AI call and a failed AI call still leaves a draft.
+    const ai = site && await tryAi((c) => aiEmail(c, lead as Lead, icp, site));
+    if (!ai) return json({ draft: data, unsubscribe_link: !!unsub, ai: false });
+    const { data: better, error: saveError } = await db.from("drafts")
+      .update(draftEmail(lead as Lead, icp, site, unsub, ai)).eq("id", data.id).select().single();
+    return json({ draft: better ?? data, unsubscribe_link: !!unsub, ai: !saveError });
   }
 
   return json({ error: "Unknown action." }, 400);

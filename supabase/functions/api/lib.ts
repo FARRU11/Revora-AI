@@ -90,7 +90,7 @@ export function scoreLead(lead: Lead, icp: Icp, r: Research | null, fetchError?:
   return { score, reasons };
 }
 
-export function draftEmail(lead: Lead, icp: Icp, r: Research | null, unsubUrl?: string) {
+export function draftEmail(lead: Lead, icp: Icp, r: Research | null, unsubUrl?: string, ai?: { subject: string; message: string }) {
   const first = lead.contact_name.split(" ")[0] || "there";
   const hook = r?.signals.includes("Hiring")
     ? `I saw on ${lead.domain} that ${lead.company} is hiring, which often means growth is a priority.`
@@ -105,8 +105,8 @@ export function draftEmail(lead: Lead, icp: Icp, r: Research | null, unsubUrl?: 
     unsubUrl ? `Don't want emails like this? Unsubscribe: ${unsubUrl}` : 'Don\'t want emails like this? Reply "unsubscribe" and you won\'t hear from us again.',
   ].filter(Boolean).join("\n");
   return {
-    subject: `Quick idea for ${lead.company}`,
-    body: `Hi ${first},\n\n${hook}\n\nWe ${offer}.\n\nWould a 15-minute call next week be useful? If not, no problem at all.\n\nBest,\n${icp.sender_name}\n\n---\n${footer}`,
+    subject: ai?.subject ?? `Quick idea for ${lead.company}`,
+    body: `Hi ${first},\n\n${ai?.message ?? `${hook}\n\nWe ${offer}.\n\nWould a 15-minute call next week be useful? If not, no problem at all.`}\n\nBest,\n${icp.sender_name}\n\n---\n${footer}`,
   };
 }
 
