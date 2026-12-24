@@ -13,6 +13,7 @@ create role authenticated; create role anon;
 grant usage on schema public, auth to authenticated, anon;
 `);
 await db.exec(readFileSync(new URL("../migrations/20261208000000_init.sql", import.meta.url),"utf8"));
+await db.exec(readFileSync(new URL("../migrations/20261224000000_ai_calls.sql", import.meta.url),"utf8"));
 await db.exec("grant select,insert,update,delete on all tables in schema public to authenticated;");
 const A="11111111-1111-1111-1111-111111111111", B="22222222-2222-2222-2222-222222222222";
 await db.exec(`insert into auth.users values ('${A}'),('${B}')`);
@@ -41,11 +42,22 @@ await as(B,"delete from leads");
 await fail(()=>as(B,"insert into leads(company,domain) values('c','again.com')"), /Monthly leads limit/);
 // clients cannot edit usage
 await as(B,"update usage set leads=0"); assert.equal((await as(B,"select leads from usage")).rows[0].leads,50);
+// AI spending guard: 200 calls per user, 3000 for everyone, none for signed-out visitors
+const take = async (u) => (await as(u,"select take_ai_call() ok")).rows[0].ok;
+for (let i=0;i<200;i++) assert.equal(await take(A), true);
+assert.equal(await take(A), false); assert.equal(await take(B), true);
+await db.exec(`update usage set ai_calls=2900 where user_id='${A}'`); // 2901 in total with B's one
+for (let i=0;i<99;i++) assert.equal(await take(B), true);
+assert.equal(await take(B), false);
+await db.exec("set role anon"); await fail(()=>db.query("select take_ai_call()"), /permission denied/); await db.exec("reset role");
 console.log("SQL tests passed");
 
 // lib logic
-const out = await build({entryPoints:[new URL("../functions/api/lib.ts", import.meta.url).pathname],bundle:true,format:"esm",write:false});
-const L = await import("data:text/javascript;base64,"+Buffer.from(out.outputFiles[0].text).toString("base64"));
+const load = async (f) => {
+  const out = await build({entryPoints:[new URL(`../functions/api/${f}`, import.meta.url).pathname],bundle:true,format:"esm",write:false});
+  return import("data:text/javascript;base64,"+Buffer.from(out.outputFiles[0].text).toString("base64"));
+};
+const L = await load("lib.ts");
 assert.equal(L.cleanDomain("https://www.Acme.com/path?x"),"acme.com"); assert.equal(L.cleanDomain("not a domain"),null); assert.equal(L.cleanDomain("localhost"),null);
 for (const ip of ["127.0.0.1","10.1.2.3","192.168.0.1","172.20.1.1","169.254.169.254","::1","fd00::1","::ffff:10.0.0.1","0.0.0.0"]) assert.ok(L.isPrivateIp(ip), ip);
 for (const ip of ["8.8.8.8","93.184.216.34","2606:4700::1"]) assert.ok(!L.isPrivateIp(ip), ip);
@@ -59,3 +71,23 @@ assert.equal(L.scoreLead(lead2,icp,null,"timeout").score,10);
 const d=L.draftEmail(lead2,icp,r,"https://x/unsub"); assert.match(d.body,/^Hi Sam,/); assert.match(d.body,/hiring/); assert.match(d.body,/Unsubscribe: https:\/\/x\/unsub/); assert.match(d.body,/Farrukh/);
 assert.equal(await L.sign("k","a"), await L.sign("k","a")); assert.notEqual(await L.sign("k","a"), await L.sign("k","b"));
 console.log("logic tests passed");
+
+// AI step, with a pretend AI: what we send, and what we do with good and bad answers
+const AI = await load("ai.ts");
+let sent;
+const fake = (answer, stop_reason="end_turn") => ({ messages: { create: async (req) => { sent=req; return { stop_reason, content:[{type:"thinking",thinking:""},{type:"text",text:JSON.stringify(answer)}] }; } } });
+const part = (points, quote="", reason="Because") => ({points,reason,quote});
+const good = { industry: part(30,"outdoor gear online"), keywords: part(99,"CAMPING  equipment"), need: part(20,"they told me they need this"), timing: part(-5) };
+const a = await AI.aiScore(fake(good),lead2,icp,r);
+assert.equal(a.score,30+20+20+0+10); // too-high and negative points are clamped, contact email adds 10
+assert.equal(a.reasons[0].evidence,r.url); assert.equal(a.reasons[1].evidence,r.url);
+assert.equal(a.reasons[2].text,"AI guess: Because"); assert.equal(a.reasons[2].evidence,undefined); // made-up quote
+assert.ok(!JSON.stringify(sent).includes("sam@acme.com") && !JSON.stringify(sent).includes("Sam Lee")); // contact details stay private
+await assert.rejects(AI.aiScore(fake(good,"refusal"),lead2,icp,r), /refusal/);
+await assert.rejects(AI.aiScore(fake({}),lead2,icp,r));
+const mail = { subject:"Camping gear idea", message:"I saw you sell camping equipment.", quote:"camping equipment" };
+const m = L.draftEmail(lead2,icp,r,"https://x/unsub",await AI.aiEmail(fake(mail),lead2,icp,r));
+assert.equal(m.subject,mail.subject); assert.match(m.body,/^Hi Sam,\n\nI saw you sell camping equipment\.\n\nBest,\nFarrukh/); assert.match(m.body,/Unsubscribe: https/);
+await assert.rejects(AI.aiEmail(fake({...mail,quote:"we won an award"}),lead2,icp,r), /not based/);
+await assert.rejects(AI.aiEmail(fake({...mail,message:"Go to https://evil.com"}),lead2,icp,r), /link/);
+console.log("AI step tests passed");

@@ -177,7 +177,7 @@ const Signed = ({ session }: { session: Session }) => {
 
   const research = (l: Lead) => run(`r${l.id}`, async () => {
     const r = await callApi("research", l.id);
-    toast[r.readable ? "success" : "warning"](r.readable ? `${l.company}: score ${r.score}` : `${l.company}: could not read the website. Scored on what we have.`);
+    toast[r.readable ? "success" : "warning"](r.readable ? `${l.company}: score ${r.score} (${r.ai ? "AI" : "simple rules"})` : `${l.company}: could not read the website. Scored on what we have.`);
   });
   const researchAll = () => run("all", async () => {
     const todo = leads.filter((l) => !l.researched_at);
@@ -185,7 +185,8 @@ const Signed = ({ session }: { session: Session }) => {
   });
   const draft = (l: Lead) => run(`d${l.id}`, async () => {
     const r = await callApi("draft", l.id);
-    toast.success(r.unsubscribe_link ? "Draft ready in Drafts." : "Draft ready. Unsubscribe link is off until UNSUB_SECRET is set.");
+    const by = r.ai ? "Draft written by AI. Check the facts before you approve it." : "Draft ready, written from a template.";
+    toast.success(r.unsubscribe_link ? by : `${by} Unsubscribe link is off until UNSUB_SECRET is set.`);
     setTab("drafts");
   });
   const deleteLead = (l: Lead) => run(`x${l.id}`, async () => { const { error } = await db.from("leads").delete().eq("id", l.id); if (error) throw error; });
