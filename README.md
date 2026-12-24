@@ -78,7 +78,7 @@ The real app (`/app`) needs a free Supabase project for accounts, saved data and
 Until it is connected, `/app` explains that and points to the sample demo at `/demo`.
 
 1. Create a project at supabase.com (free tier is enough to start). Name it `revora` and save the database password.
-2. Install the database and functions. Ask Claude to do it for you, or do it by hand:
+2. Install the database and functions.
    - SQL Editor: paste and run [`supabase/migrations/20261208000000_init.sql`](supabase/migrations/20261208000000_init.sql).
    - Deploy `supabase/functions/api` normally, and `supabase/functions/unsubscribe` with JWT verification **off**
      (it is opened from email links): `supabase functions deploy unsubscribe --no-verify-jwt`.

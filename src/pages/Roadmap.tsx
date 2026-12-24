@@ -27,7 +27,7 @@ const phases: { title: string; goal: string; items: Item[] }[] = [
     title: "Phase 1: smarter and more real",
     goal: "Better research and better data.",
     items: [
-      { name: "AI research and writing", status: "todo", detail: "Replace the rule-based scoring and templates with AI that reads the site and writes the email. Keys stay on the server.", tool: "Gemini / Claude / OpenAI API", cost: "Usage-based, roughly cents per prospect" },
+      { name: "AI research and writing", status: "todo", detail: "Replace the rule-based scoring and templates with AI that reads the site and writes the email. Keys stay on the server.", tool: "AI model API", cost: "Usage-based, roughly cents per prospect" },
       { name: "Real company and contact data", status: "todo", detail: "Find companies automatically and get contact details.", tool: "Apollo or similar data provider", cost: "Paid plan needed for API access" },
       { name: "Email verification", status: "todo", detail: "Check addresses before showing them. Today emails are marked as not verified.", tool: "Email verification service", cost: "Pay per check" },
       { name: "Password reset and Google sign-in", status: "todo", detail: "Basic sign-in works today; recovery and social login are not built." },
