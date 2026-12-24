@@ -90,9 +90,9 @@ Until it is connected, `/app` explains that and points to the sample demo at `/d
 
 6. Optional, paid: real AI scoring and emails. Run
    [`supabase/migrations/20261224000000_ai_calls.sql`](supabase/migrations/20261224000000_ai_calls.sql), deploy `api` again,
-   then add your Claude API key as a secret named `ANTHROPIC_API_KEY` under **Edge Functions > Secrets**. Never put it in this
+   then add your Anthropic API key as a secret named `ANTHROPIC_API_KEY` under **Edge Functions > Secrets**. Never put it in this
    repo or in a `VITE_` variable. Without the key, the app keeps using the free rules. The migration caps AI calls per month;
-   also set a spend limit in the Claude Console.
+   also set a spend limit in the Anthropic Console.
 
 Test the backend rules any time with `npm run test:backend`.
 

@@ -3,7 +3,7 @@
 import type Anthropic from "npm:@anthropic-ai/sdk@1.25.0";
 import type { Icp, Lead, Reason, Research } from "./lib.ts";
 
-// GUESS: the cheapest current model is good enough. Swap for claude-sonnet-5-6 or claude-opus-5-6 if quality is weak.
+// GUESS: the cheapest current model is good enough. Pick a larger one if quality is weak.
 export const MODEL = "claude-haiku-5-5";
 
 // GUESS: how the 100 points are split. The other 10 are for having a contact email, which needs no AI.
